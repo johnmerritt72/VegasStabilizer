@@ -62,6 +62,13 @@ video file through ffmpeg:
 build\Release\fs_cli.exe in.mp4 out.mp4 [--smooth 0.5] [--border show|zoom] [--no-rot] [--no-zoom]
 ```
 
+## License
+
+MIT, see [LICENSE](LICENSE). The plugin binary also contains code from
+[OpenCV](https://github.com/opencv/opencv) (Apache 2.0) and the
+[OpenFX](https://github.com/AcademySoftwareFoundation/openfx) support library
+(BSD 3-Clause), which are fetched separately and keep their own licenses.
+
 ## Layout
 
 - `src/core` – analysis, smoothing and warping (OpenCV only, no OFX)
