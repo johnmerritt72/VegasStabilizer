@@ -1,0 +1,9 @@
+{
+    // Don't show the third-party clones in external/ (opencv, openfx) as
+    // separate repositories in the Source Control view.
+    "git.repositoryScanIgnoredFolders": ["external", "build"],
+    "git.ignoredRepositories": [
+        "d:\\code\\VegasStabilizer\\external\\opencv",
+        "d:\\code\\VegasStabilizer\\external\\openfx"
+    ]
+}
