@@ -1,8 +1,9 @@
 # Third-party sources and their builds (fetched/built as described in README.md)
 /external/
 
-# Build output
+# Build output (CMake build dir, setup exe)
 /build/
+/dist/
 
 # Videos, VEGAS projects and their index files (large, personal)
 /samples/

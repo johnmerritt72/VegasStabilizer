@@ -10,7 +10,8 @@ An OpenFX stabilizer for 8mm film scans, built for VEGAS Pro 23.
 
 ## Using it in VEGAS
 
-1. Close VEGAS and run `tools\install.ps1` (asks for administrator rights).
+1. Close VEGAS and run the setup exe (see [Installer for other PCs](#installer-for-other-pcs)),
+   or on the build PC `tools\install.ps1` (asks for administrator rights).
 2. Start VEGAS. Apply **Film Stabilizer** as a **Media FX**: right-click the clip in
    Project Media → Media FX, or select the event and use Tools → Video → Media FX.
    Media FX is recommended: the analysis then refers to the source file, so trimming
@@ -62,6 +63,27 @@ video file through ffmpeg:
 build\Release\fs_cli.exe in.mp4 out.mp4 [--smooth 0.5] [--border show|zoom] [--no-rot] [--no-zoom]
 ```
 
+## Installer for other PCs
+
+To make a single setup file you can give to anyone:
+
+```powershell
+winget install JRSoftware.InnoSetup   # once
+.\build-installer.ps1                 # builds Release, then packages it
+```
+
+Output: `dist\FilmStabilizerSetup-<version>.exe` (version from `kVersionMajor/kVersionMinor`
+in `src/ofx/film_stabilizer_ofx.cpp`; bump it before each release so upgrades replace
+the old version cleanly). On the other PC, close VEGAS and run the setup. It installs
+the plugin into `C:\Program Files\Common Files\OFX\Plugins\` and adds an uninstaller
+to *Settings › Apps*. Use `-SkipBuild` to package the existing build without rebuilding.
+
+The plugin uses the DLL version of the Visual C++ runtime (as the static OpenCV build
+does), so the setup also contains `vc_redist.x64.exe` from the Visual Studio that
+compiled the plugin. It runs it only if the PC's runtime is missing or older. The
+setup exe is unsigned, so Windows SmartScreen shows "Windows protected your PC" when
+it's downloaded; click *More info › Run anyway*.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The plugin binary also contains code from
@@ -74,5 +96,8 @@ MIT, see [LICENSE](LICENSE). The plugin binary also contains code from
 - `src/core` – analysis, smoothing and warping (OpenCV only, no OFX)
 - `src/ofx` – the VEGAS/OpenFX plugin
 - `src/cli` – command-line test harness
+- `tools/install.ps1` – installs the built plugin on this PC
+- `installer/FilmStabilizer.iss` – Inno Setup script for the setup exe
+- `build-installer.ps1` – builds the plugin and compiles the setup exe into `dist\`
 - `prototype` – the Python prototype and measuring tools (`patch_jitter.py` is the
   independent stability measure: it follows a fixed background patch)
